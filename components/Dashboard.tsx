@@ -82,14 +82,14 @@ export default function Dashboard({
               Country Readiness
             </h2>
 
-            <ETLStatus 
-              etlStatus={etlStatus} 
+            <ETLStatus
+              etlStatus={etlStatus}
               scheduleStatus={scheduleStatus}
             />
 
           </div>
 
-         
+
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
@@ -112,13 +112,13 @@ export default function Dashboard({
 
       <AutoRefresh></AutoRefresh>
 
-      
-      
 
 
-        
-      
-      
+
+
+
+
+
     </main>
   );
 }

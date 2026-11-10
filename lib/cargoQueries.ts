@@ -7,7 +7,8 @@ export async function getCargo() {
       country,
       pieces,
       weight,
-      volume
+      volume,
+      modes_of_transportation
     FROM cargo_on_hand
     ORDER BY country;
   `);
