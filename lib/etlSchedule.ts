@@ -1,5 +1,6 @@
 const ETL_SCHEDULE = [
   { hour: 8, minute: 10 },
+  { hour: 10, minute: 10 },
   { hour: 12, minute: 10 },
   { hour: 14, minute: 10 },
   { hour: 16, minute: 10},
