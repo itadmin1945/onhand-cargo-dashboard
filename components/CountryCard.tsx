@@ -21,17 +21,13 @@ export default function CountryCard({ cargo }: CountryCardProps) {
   let statusText: string;
   let statusColor: string;
 
-  if (percentage <= 33.33) {
-    statusText = "BUILDING SHIPMENT";
-    statusColor = "text-red-400";
-  } else if (ready) {
+  if (ready) {
     statusText = "READY TO SHIP";
     statusColor = "text-green-400";
   } else {
-    statusText = "BUILDING SHIPMENT";
-    statusColor = "text-amber-400";
-  }
-
+    statusText = "";
+    statusColor = "";
+  } 
   return (
     <div className="
       bg-[#101827]
@@ -72,7 +68,7 @@ export default function CountryCard({ cargo }: CountryCardProps) {
           </span>
         </h3>
 
-        <span className="text-xs text-gray-400 whitespace-nowrap">
+        <span className="text-s text-white-400 whitespace-nowrap">
           {cargo.modes_of_transportation}
         </span>
 
