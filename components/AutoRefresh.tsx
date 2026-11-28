@@ -7,10 +7,10 @@ export default function AutoRefresh() {
   const router = useRouter();
 
   useEffect(() => {
-    // Set up an interval to refresh every 5 seconds (5000ms)
-    const interval = setInterval(() => {
-      router.refresh();
-    }, 5000);
+  // Refresh every 5 minutes (300,000ms)
+  const interval = setInterval(() => {
+    router.refresh();
+  }, 5 * 60 * 1000);
 
     // Clear the interval when the component unmounts to prevent memory leaks
     return () => clearInterval(interval);

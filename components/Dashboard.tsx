@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -6,18 +7,13 @@ import Header from "@/components/Headers";
 import SummaryCard from "@/components/SummaryCard";
 import CountryCard from "@/components/CountryCard";
 import AutoRefresh from "./AutoRefresh";
-
-
-
-
-
 import { Cargo } from "@/types/cargo";
-import {ETLRun } from "@/types/etl";
+import { ETLRun } from "@/types/etl";
 import ETLStatus from "./ETLStatus";
 
 interface DashboardProps {
   cargoData: Cargo[];
-  etlStatus: ETLRun| null;
+  etlStatus: ETLRun | null;
   scheduleStatus: "current" | "failed";
 }
 
@@ -29,10 +25,12 @@ export default function Dashboard({
 
   const [search, setSearch] = useState("");
 
+  // Filter countries based on search
   const filteredCargo = cargoData.filter((cargo) =>
     cargo.country.toLowerCase().includes(search.toLowerCase())
   );
 
+  // Calculate summary statistics
   const totalPieces = cargoData.reduce(
     (total, cargo) => total + cargo.pieces,
     0
@@ -49,14 +47,31 @@ export default function Dashboard({
   );
 
   return (
-    <main className="min-h-screen bg-[#0b1220] text-white p-8">
+    <main className="
+      min-h-screen
+      w-full
+      bg-[#0b1220]
+      text-white
+      px-4 py-3
+      lg:px-5 lg:py-4
+      2xl:px-6 2xl:py-4
+    ">
 
+      {/* Dashboard Header */}
       <Header
         search={search}
         setSearch={setSearch}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      {/* Summary Statistics */}
+      <div className="
+        grid
+        grid-cols-3
+        gap-3
+        lg:gap-4
+        mb-5
+        2xl:mb-6
+      ">
 
         <SummaryCard
           title="Total Pieces"
@@ -75,23 +90,51 @@ export default function Dashboard({
 
       </div>
 
-      <section className="bg-[#151d2d] rounded-2xl p-6">
-        <div className="flex items-center justify-between mb-6">
+      {/* Country Readiness Section */}
+      <section className="
+        bg-[#151d2d]
+        rounded-xl
+        p-3
+        lg:p-4
+        2xl:p-5
+      ">
 
-            <h2 className="text-2xl font-semibold">
-              Country Readiness
-            </h2>
+        {/* Section Header */}
+        <div className="
+          flex
+          items-center
+          justify-between
+          gap-3
+          mb-4
+        ">
 
-            <ETLStatus
-              etlStatus={etlStatus}
-              scheduleStatus={scheduleStatus}
-            />
+          <h2 className="
+            text-lg
+            lg:text-xl
+            2xl:text-2xl
+            font-semibold
+          ">
+            Country Readiness
+          </h2>
 
-          </div>
+          <ETLStatus
+            etlStatus={etlStatus}
+            scheduleStatus={scheduleStatus}
+          />
 
+        </div>
 
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Country Cards */}
+        <div className="
+          grid
+          grid-cols-1
+          sm:grid-cols-2
+          lg:grid-cols-2
+          xl:grid-cols-3
+          2xl:grid-cols-4
+          gap-3
+          2xl:gap-4
+        ">
 
           {filteredCargo.map((cargo) => (
             <CountryCard
@@ -101,7 +144,13 @@ export default function Dashboard({
           ))}
 
           {filteredCargo.length === 0 && (
-            <div className="col-span-full text-center py-12 text-gray-400">
+            <div className="
+              col-span-full
+              text-center
+              py-8
+              text-gray-400
+              text-sm
+            ">
               No matching countries found.
             </div>
           )}
@@ -110,14 +159,8 @@ export default function Dashboard({
 
       </section>
 
-      <AutoRefresh></AutoRefresh>
-
-
-
-
-
-
-
+      {/* Automatic Refresh */}
+      <AutoRefresh />
 
     </main>
   );
